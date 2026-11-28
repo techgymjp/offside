@@ -21,16 +21,21 @@ const stripWebOnly = (text) => text
   .replace(/[ \t]*<!-- web-only -->[\s\S]*?<!-- \/web-only -->[ \t]*\n?/g, '')
   .replace(/[ \t]*\/\/ web-only:start[\s\S]*?\/\/ web-only:end[^\n]*\n?/g, '')
   .replace(/\/\* web-only:start \*\/[\s\S]*?\/\* web-only:end \*\/\n?/g, '');
-for (const file of ['index.html', 'style.css', 'game.js', 'i18n.js']) {
-  const p = path.join(out, file);
-  fs.writeFileSync(p, stripWebOnly(fs.readFileSync(p, 'utf8')));
-}
-for (const file of fs.readdirSync(out)) {
-  if (!/\.(html|js|css)$/.test(file)) continue;
-  const text = fs.readFileSync(path.join(out, file), 'utf8');
-  if (/play\.google\.com|storeBtn|web-only/.test(text)) {
-    console.error(`www/${file} にブラウザ版だけの部分が残っています(web-only の目印を確認)`);
-    process.exit(1);
+// アプリ用のビルド(npm run build:app ＝ APP_BUILD=1)のときだけ取り除く。
+// Web 版(Vercel、vercel.json)は npm run build のままで、リンクを残す
+const appBuild = process.env.APP_BUILD === '1';
+if (appBuild) {
+  for (const file of ['index.html', 'style.css', 'game.js', 'i18n.js']) {
+    const p = path.join(out, file);
+    fs.writeFileSync(p, stripWebOnly(fs.readFileSync(p, 'utf8')));
+  }
+  for (const file of fs.readdirSync(out)) {
+    if (!/\.(html|js|css)$/.test(file)) continue;
+    const text = fs.readFileSync(path.join(out, file), 'utf8');
+    if (/play\.google\.com|storeBtn|web-only/.test(text)) {
+      console.error(`www/${file} にブラウザ版だけの部分が残っています(web-only の目印を確認)`);
+      process.exit(1);
+    }
   }
 }
 // Google Play 用のビルドでは本番の広告を使う
@@ -41,4 +46,4 @@ const version = process.env.VERSION_CODE
   ? `v${process.env.VERSION_NAME || require('../package.json').version} (build ${process.env.VERSION_CODE})`
   : 'dev';
 fs.writeFileSync(path.join(out, 'build-info.js'), `// ビルド時に生成\nwindow.APP_VERSION = '${version}';\n`);
-console.log(`built web assets into www/ (ads: ${mode}, version: ${version})`);
+console.log(`built web assets into www/ (${appBuild ? 'app' : 'web'}, ads: ${mode}, version: ${version})`);

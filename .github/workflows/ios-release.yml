@@ -65,7 +65,7 @@ jobs:
         run: |
           export VERSION_NAME="$(node -p "require('./package.json').version")"
           export VERSION_CODE="$BUILD_NUMBER"
-          ADMOB_MODE=production npm run build
+          ADMOB_MODE=production npm run build:app
           npx cap sync ios
 
       # 配布用の証明書を一時的なキーチェーンに入れる

@@ -129,7 +129,7 @@ Google Play で公開中: https://play.google.com/store/apps/details?id=jp.techg
 
 ビルドは GitHub Actions(`.github/workflows/android.yml`)で行います。
 
-1. `npm ci` → `npm run build`(`www/` に Web ファイルをコピーし、`ads-config.js` と `build-info.js` を生成)→ `npx cap sync android` → `./gradlew assembleDebug`
+1. `npm ci` → `npm run build:app`(`www/` に Web ファイルをコピーし、`ads-config.js` と `build-info.js` を生成)→ `npx cap sync android` → `./gradlew assembleDebug`
 2. 既定ブランチなら、Release `android-latest` の `offside.apk` を差し替え(動作確認用・テスト広告)
    - リリース画面: `https://github.com/techgymjp/offside/releases/tag/android-latest`(QR コード: `docs/apk-qr.png`)
    - APK 直接: `https://github.com/techgymjp/offside/releases/latest/download/offside.apk`

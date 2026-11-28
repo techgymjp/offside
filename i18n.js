@@ -11,7 +11,7 @@ window.I18N = (() => {
       'legal.adSettings': '広告の設定',
       'url.privacy': 'https://techgym.jp/privacy-policy/',
       // web-only:start
-      'url.play': 'https://play.google.com/store/apps/details?id=jp.techgym.offside&hl=ja', 'store.android': '📱 Android アプリ',
+      'url.play': 'https://play.google.com/store/apps/details?id=jp.techgym.offside&hl=ja', 'store.android': 'Android アプリ版（Google Play）',
       // web-only:end
       'rules.btn': '📘 オフサイドのルール',
       'howto.btn': '🎮 操作説明', 'howto.title': '操作説明', 'howto.play': '▶ プレイする', 'howto.back': 'タイトルに戻る',
@@ -152,7 +152,7 @@ window.I18N = (() => {
       'legal.adSettings': 'Ad settings',
       'url.privacy': 'https://techgym.jp/privacy-policy-en/',
       // web-only:start
-      'url.play': 'https://play.google.com/store/apps/details?id=jp.techgym.offside&hl=en', 'store.android': '📱 Android app',
+      'url.play': 'https://play.google.com/store/apps/details?id=jp.techgym.offside&hl=en', 'store.android': 'Android app (Google Play)',
       // web-only:end
       'rules.btn': '📘 Offside rules',
       'howto.btn': '🎮 How to play', 'howto.title': 'How to play', 'howto.play': '▶ Play', 'howto.back': 'Back to title',
