@@ -2176,14 +2176,15 @@
     Scene3D.resize(r.width, r.height, W);
   }
 
-  // テスト・デバッグ用フック
-  const api = window.Offside = {
-    hold: false, forceKind: null,
+  const api = { hold: false, forceKind: null };
+  // web-only:start(テスト・デバッグ用フック。アプリ用のビルドでは取り除く。scripts/build-web.js)
+  window.Offside = Object.assign(api, {
     state, newGame, update, DT, TOTAL, KINDS, makeOrder,
     setBot(fn) { bot = fn; },
     tap: tapDef, mark: doMark, secondLast, judge,
     startAt(i, seed) { newGame(seed); state.index = i; state.markTipDone = false; startPlay(); },
-  };
+  });
+  // web-only:end
 
   Scene3D.init(document.getElementById('view'));
   window.addEventListener('resize', resize);

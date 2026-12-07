@@ -10,7 +10,7 @@
 ## このリポジトリ
 
 - ゲーム名は「オフサイドトラップ」(英語: Offside Trap)。リポジトリ名は offside。ビルド不要のブラウザゲーム。`index.html` を開けば動く。質感・構成は techgymjp/corner-kick と同じ
-- テスト用フックは `window.Offside`(README の「ファイル」を参照)
+- テスト用フックは `window.Offside`(README の「ファイル」を参照)。ブラウザ版だけに入れ、アプリ用のビルドでは web-only の目印で取り除く(iOS の Guideline 5.6 対策)
 - JS・CSS を変えたら、`index.html` の読み込みの `?v=番号` を 1 つ上げる(ブラウザに古いファイルが残って、変更が反映されないのを防ぐ)
 
 ## 画面の作り(必ず守る)

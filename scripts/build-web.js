@@ -32,7 +32,7 @@ if (appBuild) {
   for (const file of fs.readdirSync(out)) {
     if (!/\.(html|js|css)$/.test(file)) continue;
     const text = fs.readFileSync(path.join(out, file), 'utf8');
-    if (/play\.google\.com|storeBtn|web-only/.test(text)) {
+    if (/play\.google\.com|storeBtn|web-only|window\.Offside/.test(text)) {
       console.error(`www/${file} にブラウザ版だけの部分が残っています(web-only の目印を確認)`);
       process.exit(1);
     }
