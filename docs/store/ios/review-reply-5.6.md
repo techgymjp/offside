@@ -14,7 +14,7 @@ What we found
 - The bundle also contained developer test functions used only for automated testing in a web browser (for example, jumping directly to a specific scene).
 These were never reachable by users of the app, but we understand they could look like features hidden during review.
 
-What we changed (build [ビルド番号])
+What we changed (build 113)
 - The iOS build now removes all web-only code at build time, including the store link, the code that hid it, and the developer test functions. Our build fails automatically if any of it remains.
 - The app does not change its behavior based on date, region, device, or remote configuration. It has no server-side switches, and it loads no remote code. The app works the same during and after review.
 
@@ -34,7 +34,7 @@ TECH GYM
 - 自動テストのためにブラウザでだけ使う開発用の関数(特定の場面へ直接移るなど)も入っていました。
 どれもアプリの利用者が使えるものではありませんでしたが、審査中に隠した機能に見えることは理解しました。
 
-変更したこと(ビルド [ビルド番号])
+変更したこと(ビルド 113)
 - iOS 版のビルドでは、Web 版だけのコード(ストアへのリンク、それを隠すコード、開発用の関数)をすべて取り除くようにしました。残っていたらビルドが自動で失敗します。
 - アプリは、日付・地域・端末・リモートの設定で動きを変えません。サーバー側の切り替えもなく、外部のコードも読み込みません。審査中と審査後で同じように動きます。
 
