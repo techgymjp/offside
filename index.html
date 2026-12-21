@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <div id="rotate">
@@ -22,8 +22,7 @@
     <canvas id="view"></canvas>
     <canvas id="game" width="960" height="640"></canvas>
     <div id="langSel" hidden>
-      <button class="langBtn" type="button" data-lang="ja">日本語</button>
-      <button class="langBtn" type="button" data-lang="en">English</button>
+      <label><span class="globe" aria-hidden="true">🌐</span><select id="langPick" data-lang-pick data-i18n-aria="lang.label" aria-label="言語"></select></label>
     </div>
     <div id="titleMenu" hidden>
       <button id="howtoBtn" class="rulesBtn" type="button" data-i18n="howto.btn">🎮 操作説明</button>
@@ -98,13 +97,28 @@
     </div>
   </div>
 </div>
-<script src="vendor/three.min.js?v=33"></script>
-<script src="i18n.js?v=33"></script>
-<script src="sound.js?v=33"></script>
-<script src="scene3d.js?v=33"></script>
-<script src="build-info.js?v=33"></script>
-<script src="ads-config.js?v=33"></script>
-<script src="ads.js?v=33"></script>
-<script src="game.js?v=33"></script>
+<script src="vendor/three.min.js?v=34"></script>
+<script src="lang/ja.js?v=34"></script>
+<script src="lang/en.js?v=34"></script>
+<script src="lang/es.js?v=34"></script>
+<script src="lang/pt.js?v=34"></script>
+<script src="lang/de.js?v=34"></script>
+<script src="lang/fr.js?v=34"></script>
+<script src="lang/it.js?v=34"></script>
+<script src="lang/ko.js?v=34"></script>
+<script src="lang/zh-TW.js?v=34"></script>
+<script src="lang/id.js?v=34"></script>
+<script src="lang/ru.js?v=34"></script>
+<script src="lang/vi.js?v=34"></script>
+<script src="lang/tr.js?v=34"></script>
+<script src="lang/th.js?v=34"></script>
+<script src="lang/ar.js?v=34"></script>
+<script src="i18n.js?v=34"></script>
+<script src="sound.js?v=34"></script>
+<script src="scene3d.js?v=34"></script>
+<script src="build-info.js?v=34"></script>
+<script src="ads-config.js?v=34"></script>
+<script src="ads.js?v=34"></script>
+<script src="game.js?v=34"></script>
 </body>
 </html>

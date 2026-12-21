@@ -1,0 +1,5 @@
+/* Name shown on the home screen */
+"CFBundleDisplayName" = "오프사이드 트랩";
+
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "더 관련성 높은 광고를 보여 주는 데 사용됩니다. 이 게임은 광고 덕분에 무료로 즐길 수 있습니다.";

@@ -1,0 +1,5 @@
+/* Name shown on the home screen */
+"CFBundleDisplayName" = "Bẫy việt vị";
+
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "Dùng để hiển thị quảng cáo phù hợp hơn với bạn. Trò chơi miễn phí nhờ quảng cáo.";

@@ -1,0 +1,5 @@
+/* Name shown on the home screen */
+"CFBundleDisplayName" = "Офсайд";
+
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "Используется, чтобы показывать более подходящую рекламу. Игра бесплатна благодаря рекламе.";

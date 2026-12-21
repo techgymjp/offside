@@ -1,0 +1,5 @@
+/* Name shown on the home screen */
+"CFBundleDisplayName" = "กับดักล้ำหน้า";
+
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "ใช้เพื่อแสดงโฆษณาที่ตรงกับคุณมากขึ้น เกมนี้เล่นฟรีได้ด้วยรายได้จากโฆษณา";

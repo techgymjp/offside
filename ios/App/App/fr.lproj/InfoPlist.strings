@@ -1,0 +1,5 @@
+/* Name shown on the home screen */
+"CFBundleDisplayName" = "Hors-jeu";
+
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "Utilisé pour afficher des publicités plus pertinentes. Le jeu est gratuit grâce à la publicité.";

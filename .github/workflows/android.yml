@@ -5,6 +5,7 @@ on:
     paths:
       - 'index.html'
       - '*.js'
+      - 'lang/**'
       - '*.css'
       - 'manifest.json'
       - 'vendor/**'

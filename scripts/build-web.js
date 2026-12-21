@@ -8,7 +8,7 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
 for (const item of [
   'index.html', 'style.css', 'manifest.json',
-  'game.js', 'scene3d.js', 'sound.js', 'ads.js', 'i18n.js', 'vendor',
+  'game.js', 'scene3d.js', 'sound.js', 'ads.js', 'i18n.js', 'lang', 'vendor',
 ]) {
   const src = path.join(root, item);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(out, item), { recursive: true });
@@ -25,11 +25,12 @@ const stripWebOnly = (text) => text
 // Web 版(Vercel、vercel.json)は npm run build のままで、リンクを残す
 const appBuild = process.env.APP_BUILD === '1';
 if (appBuild) {
-  for (const file of ['index.html', 'style.css', 'game.js', 'i18n.js']) {
+  const langFiles = fs.readdirSync(path.join(out, 'lang')).map((f) => path.join('lang', f));
+  for (const file of ['index.html', 'style.css', 'game.js', 'i18n.js', ...langFiles]) {
     const p = path.join(out, file);
     fs.writeFileSync(p, stripWebOnly(fs.readFileSync(p, 'utf8')));
   }
-  for (const file of fs.readdirSync(out)) {
+  for (const file of [...fs.readdirSync(out), ...langFiles]) {
     if (!/\.(html|js|css)$/.test(file)) continue;
     const text = fs.readFileSync(path.join(out, file), 'utf8');
     if (/play\.google\.com|storeBtn|web-only|window\.Offside/.test(text)) {

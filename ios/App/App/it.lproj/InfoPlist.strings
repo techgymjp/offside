@@ -1,0 +1,5 @@
+/* Name shown on the home screen */
+"CFBundleDisplayName" = "Fuorigioco";
+
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "Serve a mostrarti annunci più pertinenti. Il gioco è gratuito grazie alla pubblicità.";

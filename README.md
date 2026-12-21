@@ -103,8 +103,13 @@ GK が手で投げたボールの判定位置(2025/26 の改正)・罰則(間接
 
 ## 言語
 
-日本語と英語に対応しています。端末の言語が日本語なら日本語、それ以外は英語で表示し、タイトル画面左下のボタンで切り替えられます。
-文言は `i18n.js` にまとめています。
+15 言語に対応しています: 日本語・英語・スペイン語(中南米)・ポルトガル語(ブラジル)・ドイツ語・フランス語・イタリア語・韓国語・中国語(繁体字)・インドネシア語・ロシア語・ベトナム語・トルコ語・タイ語・アラビア語。
+
+- 端末の言語で自動で選び(対応していない言語は英語)、タイトル画面左下の 🌐 で切り替えられます。URL の `?lang=ko` などでも選べます
+- アラビア語は右から左(`dir="rtl"`)で表示します
+- 文言は `lang/<言語>.js`(`ja` `en` `es` `pt` `de` `fr` `it` `ko` `zh-TW` `id` `ru` `vi` `tr` `th` `ar`)。言語の選び方は `i18n.js`
+- 文言を足したら `node scripts/check-i18n.js` で、全言語のキー・差し込み(`{n}` など)・`<b>` がそろっているか確かめます
+- Android のホーム画面のアプリ名は `android/app/src/main/res/values-<言語>/strings.xml`、iOS は `ios/App/App/<言語>.lproj/InfoPlist.strings`
 
 ## Android アプリ
 
@@ -166,7 +171,7 @@ Mac での作業手順(ビルド・App Store Connect へのアップロード・
 | `game.js` | ゲームの進行・場面づくり・オフサイドの判定・選手とボールの動き・入力・2D の表示(HUD・バッジ・VAR・解説・ミニマップ) |
 | `scene3d.js` | 3D 描画(スタジアム・ゴールとネット・選手・副審の旗・ボール・オフサイドライン・花火・カメラ) |
 | `sound.js` | 音(Web Audio API で合成) |
-| `i18n.js` | 日本語 / 英語の文言(ルールの説明を含む) |
+| `i18n.js` `lang/*.js` | 言語の選び方 / 15 言語の文言(ルールの説明を含む)。`scripts/check-i18n.js` でそろっているか確認 |
 | `ads.js` | 広告(AdMob。Android アプリのときだけ動く) |
 | `android/` `ios/` `capacitor.config.json` `scripts/build-web.js` | Android / iOS アプリ(Capacitor) |
 
@@ -186,4 +191,5 @@ Mac での作業手順(ビルド・App Store Connect へのアップロード・
 - Too early and the striker drops back onside; after the pass is too late. A VAR slow-motion shows the second-last defender's line, the receiver's line and the gap, and the assistant referee flags once the offside player gets involved.
 - Each game picks 10 plays at random from 13 situations, with new player positions every time. They cover the key conditions of Law 11: the moment of the pass, long balls, level = onside, the keeper counting as an opponent, passive offside, own half, behind the ball, no offside from throw-ins, goal kicks and corners (free kicks and keeper's throws do count), and a defender off the pitch counting as on the goal line. Each result comes with a short explanation.
 - Also available as an Android app on Google Play (https://play.google.com/store/apps/details?id=jp.techgym.offside; linked from the "📱 Android app" button on the web version's title screen) and as an iOS app (Capacitor). See `docs/IOS_BUILD.md` for the iOS build steps.
+- Available in 15 languages (Japanese, English, Spanish, Brazilian Portuguese, German, French, Italian, Korean, Traditional Chinese, Indonesian, Russian, Vietnamese, Turkish, Thai, Arabic). The language follows the device (English otherwise), can be switched with the 🌐 picker on the title screen, or set with `?lang=xx` in the URL. Arabic is shown right-to-left. Strings live in `lang/<code>.js`; run `node scripts/check-i18n.js` to check that every language has the same keys and placeholders.
 - Open `index.html` in a browser to play.

@@ -1,0 +1,5 @@
+/* Name shown on the home screen */
+"CFBundleDisplayName" = "Ofsayt Tuzağı";
+
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "Size daha alakalı reklamlar göstermek için kullanılır. Oyun reklamlar sayesinde ücretsizdir.";

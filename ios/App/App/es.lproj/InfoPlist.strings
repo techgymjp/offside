@@ -1,0 +1,5 @@
+/* Name shown on the home screen */
+"CFBundleDisplayName" = "Offside Trap";
+
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "Se usa para mostrarte anuncios más relevantes. El juego es gratis gracias a los anuncios.";

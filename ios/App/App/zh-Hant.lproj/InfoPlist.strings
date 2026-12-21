@@ -1,0 +1,5 @@
+/* Name shown on the home screen */
+"CFBundleDisplayName" = "越位陷阱";
+
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "用於向你顯示更相關的廣告。本遊戲靠廣告收入免費提供。";

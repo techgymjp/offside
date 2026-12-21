@@ -1,0 +1,5 @@
+/* Name shown on the home screen */
+"CFBundleDisplayName" = "Abseitsfalle";
+
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "Damit zeigen wir dir passendere Werbung. Das Spiel ist dank Werbung kostenlos.";

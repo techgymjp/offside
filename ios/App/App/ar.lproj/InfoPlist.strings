@@ -1,0 +1,5 @@
+/* Name shown on the home screen */
+"CFBundleDisplayName" = "مصيدة التسلل";
+
+/* App Tracking Transparency prompt */
+"NSUserTrackingUsageDescription" = "يُستخدم لعرض إعلانات أكثر ملاءمة لك. اللعبة مجانية بفضل الإعلانات.";

@@ -1435,14 +1435,18 @@
     ctx.textAlign = 'left';
     ctx.font = 'bold 22px sans-serif';
     ctx.fillText(t('hud.play', { n: Math.min(state.index + 1, TOTAL), t: TOTAL }), 24, 40, 270);
-    ctx.font = 'bold 16px sans-serif';
+    // 3 つの成績が枠(幅 270)に収まらない言語では文字を小さくする
+    const stats = [['hud.ok', state.ok, '#ffe14d'], ['hud.trap', state.traps, '#9fe8ff'], ['hud.streak', state.streak, '#ff8a65']].map(([key, n, col]) => [t(key, { n }), col]);
+    let fs = 16;
+    const statsW = () => { ctx.font = `bold ${fs}px sans-serif`; return stats.reduce((w, [l]) => w + Math.max(70, ctx.measureText(l).width + 12), -12); };
+    while (fs > 11 && statsW() > 270) fs--;
     let hx = 24;
-    for (const [key, n, col] of [['hud.ok', state.ok, '#ffe14d'], ['hud.trap', state.traps, '#9fe8ff'], ['hud.streak', state.streak, '#ff8a65']]) {
-      const label = t(key, { n });
+    for (const [label, col] of stats) {
       ctx.fillStyle = col;
       ctx.fillText(label, hx, 64);
       hx += Math.max(70, ctx.measureText(label).width + 12);
     }
+    ctx.font = 'bold 16px sans-serif';
     ctx.fillStyle = '#ffffff';
     ctx.fillText(`SCORE ${state.score}`, 24, 88);
 
@@ -1651,9 +1655,19 @@
     ctx.restore();
   }
 
-  // 折り返し(英語は単語ごと、日本語は文字ごと)
+  // 折り返し。単語の区切りで折る(日本語・中国語・タイ語のように空白で区切らない言語も、Intl.Segmenter で単語に分ける)
+  const segmenters = {};
+  function splitWords(text) {
+    const lang = I18N.lang;
+    if (window.Intl && Intl.Segmenter) {
+      const seg = segmenters[lang] || (segmenters[lang] = new Intl.Segmenter(lang, { granularity: 'word' }));
+      return Array.from(seg.segment(text), (x) => x.segment);
+    }
+    if (/^(ja|zh)/.test(lang)) return Array.from(text);
+    return text.split(/(\s+)/); // タイ語は空白(句の区切り)で折る
+  }
   function wrapText(text, maxw) {
-    const words = /\s/.test(text) && I18N.lang === 'en' ? text.split(/(\s+)/) : Array.from(text);
+    const words = splitWords(text);
     const rows = [];
     let cur = '';
     for (const w of words) {
@@ -1698,7 +1712,7 @@
     // スマホは文字を大きく
     const f0 = isTouch ? 26 : 18, f1 = isTouch ? 22 : 15, bh = isTouch ? 40 : 30;
     lines.forEach((text, i) => {
-      ctx.font = `bold ${i ? f1 : f0}px sans-serif`;
+      fitFont(text, 'bold', i ? f1 : f0, W - 70);
       const w = Math.min(W - 40, ctx.measureText(text).width + 30);
       const y = H - 18 - (lines.length - i) * (bh + 4);
       ctx.fillStyle = i ? 'rgba(120,60,0,0.78)' : 'rgba(0,0,0,0.58)';
@@ -1748,8 +1762,15 @@
     ctx.restore();
   }
 
-  function centerText(text, y, size, color = '#fff', weight = 'bold') {
+  // 長い文(言語によって長さがちがう)は、横につぶす前にまず文字を小さくする(最小で 0.75 倍)
+  function fitFont(text, weight, size, maxw) {
     ctx.font = `${weight} ${size}px sans-serif`;
+    const w = ctx.measureText(text).width;
+    if (w > maxw) ctx.font = `${weight} ${Math.round(size * Math.max(0.75, maxw / w))}px sans-serif`;
+  }
+
+  function centerText(text, y, size, color = '#fff', weight = 'bold') {
+    fitFont(text, weight, size, W - 40);
     ctx.textAlign = 'center';
     ctx.lineWidth = 5;
     ctx.strokeStyle = 'rgba(0,0,0,0.7)';
@@ -2133,7 +2154,9 @@
 
   // タイトル画面の言語切り替え
   const langEl = document.getElementById('langSel');
-  document.querySelectorAll('[data-lang]').forEach((el) => el.addEventListener('click', () => I18N.setLang(el.dataset.lang)));
+  const langPick = document.getElementById('langPick');
+  I18N.fillPicker(langPick);
+  langPick.addEventListener('change', () => { audio(); I18N.setLang(langPick.value); });
   for (const ev of ['pointerdown', 'pointerup']) langEl.addEventListener(ev, (e) => e.stopPropagation());
   I18N.onChange(() => { if (!shareEl.hidden) prepareShare(); });
   I18N.apply();

@@ -11,7 +11,7 @@
 
 - ゲーム名は「オフサイドトラップ」(英語: Offside Trap)。リポジトリ名は offside。ビルド不要のブラウザゲーム。`index.html` を開けば動く。質感・構成は techgymjp/corner-kick と同じ
 - テスト用フックは `window.Offside`(README の「ファイル」を参照)。ブラウザ版だけに入れ、アプリ用のビルドでは web-only の目印で取り除く(iOS の Guideline 5.6 対策)
-- JS・CSS を変えたら、`index.html` の読み込みの `?v=番号` を 1 つ上げる(ブラウザに古いファイルが残って、変更が反映されないのを防ぐ)
+- JS・CSS(`lang/*.js` を含む)を変えたら、`index.html` の読み込みの `?v=番号` を 1 つ上げる(ブラウザに古いファイルが残って、変更が反映されないのを防ぐ)
 
 ## 画面の作り(必ず守る)
 
@@ -21,19 +21,23 @@
 - このゲームでは、操作説明は `#howto`、オフサイドのルールは `#rules`(どちらも `index.html` の `.page`)
 - Android アプリでは、操作説明の画面にもバナー広告を出し、そこから「タイトルに戻る」ときと「プレイする」ときは全画面広告を出す
 
-## 英語対応(必ず守る)
+## 多言語対応(必ず守る)
 
-ゲームは日本語と英語の両方に対応している。端末の言語が日本語なら日本語、それ以外は英語で表示し、タイトル画面左下のボタンで切り替えられる。
+ゲームは 15 言語に対応している: ja・en・es(中南米)・pt(ブラジル)・de・fr・it・ko・zh-TW(繁体字)・id・ru・vi・tr・th・ar。端末の言語で自動で選び(対応していない言語は英語)、タイトル画面左下の 🌐(`#langPick`)と URL の `?lang=` で切り替えられる。
 
-- 画面に出す文字(キャンバスの描画・HTML・シェア文・成績画像・ルールの説明)は、すべて `i18n.js` の `ja` と `en` の**両方**にキーを追加して `t('キー')` で出す。日本語や英語を直接コードに書かない
-- HTML の要素は `data-i18n`(文字)/ `data-i18n-html`(太字つきの文)/ `data-i18n-href`(リンク先)で翻訳する
-- `en` には日本語の文字(「・」などの記号も含む)を入れない。追加後に `ja` と `en` のキーがそろっているか確認する
-- 英語は日本語より長くなりやすいので、英語に切り替えた画面でもはみ出さないか確認する
+- 画面に出す文字(キャンバスの描画・HTML・シェア文・成績画像・ルールの説明)は、すべて `lang/<言語>.js` の**全 15 言語**にキーを追加して `t('キー')` で出す。日本語や英語を直接コードに書かない。言語の選び方は `i18n.js`
+- HTML の要素は `data-i18n`(文字)/ `data-i18n-html`(太字つきの文)/ `data-i18n-href`(リンク先)/ `data-i18n-aria`(読み上げ名)で翻訳する
+- 追加・変更したら `node scripts/check-i18n.js` を通す(キー・`{n}` などの差し込み・`<b>` の数がそろっているか、ja 以外に日本語が入っていないか)
+- 直訳ではなく、その国のサッカーで使う自然な言葉にする。宗教を連想させる表現は使わない。「マーク」ボタンの言葉(`btn.mark`)は、説明文でも同じ言葉を使う
+- ar は右から左(`dir="rtl"`)。数字の「1 / 10」や英語の部分は `\u2066 … \u2069` で囲む(順番が逆にならないように)
+- 言語によって長さがちがうので、変えたら全言語でスクリーンショットを撮り、はみ出し・重なり・文字の欠け(タイ語・アラビア語・韓国語・中国語)を確認する
+- Android のアプリ名は `android/app/src/main/res/values-<言語>/strings.xml`(インドネシア語は `values-in`)、iOS は `ios/App/App/<言語>.lproj/InfoPlist.strings`
+- ストア画像は `fastlane/metadata/android/<ロケール>/images/`(各言語のゲーム画面で撮る)
 - README も日本語の説明に加えて、末尾の「English」の節を更新する
 
 ## English summary
 
-This game supports Japanese and English (auto-selected from the device language, switchable on the title screen). Every user-facing string must be added to both `ja` and `en` in `i18n.js` and shown via `t('key')`; never hard-code text. Check the English layout for overflow, and keep the README's English section up to date.
+This game supports 15 languages (auto-selected from the device language, English otherwise; switchable on the title screen or with `?lang=`). Every user-facing string must be added to all files in `lang/` and shown via `t('key')`; never hard-code text. Run `node scripts/check-i18n.js`, check every language on screen for overflow (Arabic is RTL), and keep the README's English section up to date.
 
 ## Android アプリ
 

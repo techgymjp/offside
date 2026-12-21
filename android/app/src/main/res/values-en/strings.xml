@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <!-- 英語の端末ではアプリ名を英語で表示する -->
+    <!-- この言語の端末でホーム画面に出すアプリ名 -->
     <string name="app_name">Offside Trap</string>
     <string name="title_activity_main">Offside Trap</string>
 </resources>
