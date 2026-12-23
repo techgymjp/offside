@@ -57,3 +57,9 @@ This game supports 15 languages (auto-selected from the device language, English
 - 初回の審査では実機(iPhone)での操作の画面録画を求められる。提出前に TestFlight で入れて撮っておく
 - ブラウザ版だけの部分(Google Play へのリンクなど)は目印で囲む(HTML は `<!-- web-only -->` … `<!-- /web-only -->`、JS は `// web-only:start` … `// web-only:end`、CSS は `/* web-only:start */` … `/* web-only:end */`)。アプリ用のビルド `npm run build:app`(APP_BUILD=1。android:sync / ios:sync / ios:release と GitHub Actions はこちら)が `www/` から取り除き、`play.google.com` などが残っていたらビルドを止める。アプリに「ほかのストアへのリンク」や「アプリでだけ隠すコード」が入っていると、iOS の審査で「審査中に隠した機能」(Guideline 5.6)としてリジェクトされることがある。Web 版(Vercel。`vercel.json` は `npm run build` → `www/`)は取り除かずにリンクを残す
 - 端末・日付・地域などで出し分ける機能は、アプリには入れない(入れるなら審査メモで説明する)
+
+## アイコン（2026-12-23 に刷新済み）
+- アプリとストアのアイコンは、小さくても見やすい新しい絵に変えた。前の絵に戻さない。
+- 作業を始める前に、既定ブランチの最新の状態を取り込む。古いブランチのアイコン画像で上書きしない。
+- アイコンの元画像：このリポジトリでは `docs/store/icon-512.png`、`assets/icon-only.png`、`assets/icon-background.png`、`android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png`（ストア用 512×512 と、アダプティブアイコンの背景用の1枚絵。前景 ic_launcher_foreground は透明、monochrome は使わない）。原本は techgymjp/play-publisher の `store/icons-20261223/store/offside.png`（512×512）と `store/icons-20261223/app/offside.png`（432×432、背景用）。アイコンやストア用の画像を作り直すときは、必ずこの元画像を使う。
+- 前のアイコンの控えは、techgymjp/play-publisher の `store/icons-backup/`（ブランチ `claude/magical-albattani-2b4u6f`。main には未反映）にある。
