@@ -123,7 +123,7 @@
   'share.copied': 'Copié ! Colle-le sur tes réseaux sociaux',
   'share.copyFail': 'Copie impossible. Utilise le bouton X ou LINE',
   'share.perfect': ' PARFAIT !',
-  'share.text': '🚩J\'ai stoppé {c}/{t} attaques dans Piège du hors-jeu !{p}\nRang : {r}  SCORE {s} ({nav})\n{h} hors-jeu, meilleure série {m}\n#PiegeDuHorsJeu #Foot #ClaudeCode',
+  'share.text': '🚩J\'ai stoppé {c}/{t} attaques dans Piège du hors-jeu !{p}\nRang : {r}  SCORE {s} ({nav})\n{h} hors-jeu, meilleure série {m}\n#PiegeDuHorsJeu #Foot #ClaudeCode #techgym',
   'card.head': 'PIÈGE DU HORS-JEU ({nav})',
   'card.goals': '{c}/{t} stoppées',
   'card.rank': 'Rang : {r}',

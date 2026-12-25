@@ -123,7 +123,7 @@
   'share.copied': 'Copiado! Cole nas suas redes sociais',
   'share.copyFail': 'Não foi possível copiar. Use o botão do X ou do LINE',
   'share.perfect': ' PERFEITO!',
-  'share.text': '🚩Parei {c}/{t} ataques no Offside Trap!{p}\nTítulo: {r}  SCORE {s} ({nav})\n{h} impedimentos, melhor sequência {m}\n#OffsideTrap #Futebol #ClaudeCode',
+  'share.text': '🚩Parei {c}/{t} ataques no Offside Trap!{p}\nTítulo: {r}  SCORE {s} ({nav})\n{h} impedimentos, melhor sequência {m}\n#OffsideTrap #Futebol #ClaudeCode #techgym',
   'card.head': 'OFFSIDE TRAP ({nav})',
   'card.goals': '{c}/{t} defesas',
   'card.rank': 'Título: {r}',

@@ -123,7 +123,7 @@
   'share.copied': '結果をコピーしました!SNSに貼り付けてください',
   'share.copyFail': 'コピーできませんでした。X・LINEボタンを使ってください',
   'share.perfect': '【パーフェクト!】',
-  'share.text': '🚩オフサイドトラップで{c}/{t}回ピンチを止めた!{p}\n称号:{r} SCORE {s}({nav})\nオフサイド{h}回・最大{m}連続\n#オフサイドトラップ #サッカー #ClaudeCode',
+  'share.text': '🚩オフサイドトラップで{c}/{t}回ピンチを止めた!{p}\n称号:{r} SCORE {s}({nav})\nオフサイド{h}回・最大{m}連続\n#オフサイドトラップ #サッカー #ClaudeCode #techgym',
   'card.head': 'オフサイドトラップ({nav})',
   'card.goals': '{c}/{t} 成功',
   'card.rank': '称号:{r}',

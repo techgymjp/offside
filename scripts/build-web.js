@@ -22,7 +22,7 @@ const stripWebOnly = (text) => text
   .replace(/[ \t]*\/\/ web-only:start[\s\S]*?\/\/ web-only:end[^\n]*\n?/g, '')
   .replace(/\/\* web-only:start \*\/[\s\S]*?\/\* web-only:end \*\/\n?/g, '');
 // アプリ用のビルド(npm run build:app ＝ APP_BUILD=1)のときだけ取り除く。
-// Web 版(Vercel、vercel.json)は npm run build のままで、リンクを残す
+// Web 版(GitHub Pages の .github/workflows/pages.yml。前の Vercel の vercel.json も同じ)は npm run build のままで、リンクを残す
 const appBuild = process.env.APP_BUILD === '1';
 if (appBuild) {
   const langFiles = fs.readdirSync(path.join(out, 'lang')).map((f) => path.join('lang', f));

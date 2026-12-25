@@ -11,6 +11,8 @@
 
 - ゲーム名は「オフサイドトラップ」(英語: Offside Trap)。リポジトリ名は offside。ビルド不要のブラウザゲーム。`index.html` を開けば動く。質感・構成は techgymjp/corner-kick と同じ
 - テスト用フックは `window.Offside`(README の「ファイル」を参照)。ブラウザ版だけに入れ、アプリ用のビルドでは web-only の目印で取り除く(iOS の Guideline 5.6 対策)
+- Web 版は GitHub Pages: https://techgymjp.github.io/offside/ (`.github/workflows/pages.yml`)。シェアボタンで共有する URL もこれ(`game.js` の `SHARE_URL`)。共有文(`share.text`)には全言語で `#techgym` を入れる
+- 前に使っていた Vercel(`vercel.json`)のプロジェクトは消さない。Google Play・AdMob に登録した URL(ウェブサイト・プライバシーポリシー・app-ads.txt)が Vercel を指していることがあるため
 - JS・CSS(`lang/*.js` を含む)を変えたら、`index.html` の読み込みの `?v=番号` を 1 つ上げる(ブラウザに古いファイルが残って、変更が反映されないのを防ぐ)
 
 ## 画面の作り(必ず守る)
@@ -55,7 +57,7 @@ This game supports 15 languages (auto-selected from the device language, English
 - 広告ユニットは `ads.js` の `UNITS.ios`、AdMob のアプリ ID は `ios/App/App/Info.plist` の `GADApplicationIdentifier`
 - App Store 用の画像は `docs/store/ios/`(スクリーンショットは 2622×1206。6.9 インチは受け付けられない)
 - 初回の審査では実機(iPhone)での操作の画面録画を求められる。提出前に TestFlight で入れて撮っておく
-- ブラウザ版だけの部分(Google Play へのリンクなど)は目印で囲む(HTML は `<!-- web-only -->` … `<!-- /web-only -->`、JS は `// web-only:start` … `// web-only:end`、CSS は `/* web-only:start */` … `/* web-only:end */`)。アプリ用のビルド `npm run build:app`(APP_BUILD=1。android:sync / ios:sync / ios:release と GitHub Actions はこちら)が `www/` から取り除き、`play.google.com` などが残っていたらビルドを止める。アプリに「ほかのストアへのリンク」や「アプリでだけ隠すコード」が入っていると、iOS の審査で「審査中に隠した機能」(Guideline 5.6)としてリジェクトされることがある。Web 版(Vercel。`vercel.json` は `npm run build` → `www/`)は取り除かずにリンクを残す
+- ブラウザ版だけの部分(Google Play へのリンクなど)は目印で囲む(HTML は `<!-- web-only -->` … `<!-- /web-only -->`、JS は `// web-only:start` … `// web-only:end`、CSS は `/* web-only:start */` … `/* web-only:end */`)。アプリ用のビルド `npm run build:app`(APP_BUILD=1。android:sync / ios:sync / ios:release と GitHub Actions はこちら)が `www/` から取り除き、`play.google.com` などが残っていたらビルドを止める。アプリに「ほかのストアへのリンク」や「アプリでだけ隠すコード」が入っていると、iOS の審査で「審査中に隠した機能」(Guideline 5.6)としてリジェクトされることがある。Web 版(GitHub Pages。`.github/workflows/pages.yml` が `npm run build` → `www/` を公開)は取り除かずにリンクを残す
 - 端末・日付・地域などで出し分ける機能は、アプリには入れない(入れるなら審査メモで説明する)
 
 ## アイコン（2026-12-23 に刷新済み）

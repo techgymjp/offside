@@ -124,7 +124,7 @@
   'share.copied': 'تم النسخ! الصقه في وسائل التواصل',
   'share.copyFail': 'تعذّر النسخ. استخدم زر X أو LINE',
   'share.perfect': ' مثالي!',
-  'share.text': '🚩صددت {c}/{t} هجمة في مصيدة التسلل!{p}\nالتصنيف: {r}  SCORE {s} ({nav})\nتسلل {h}، أفضل سلسلة {m}\n#مصيدة_التسلل #كرة_القدم #ClaudeCode',
+  'share.text': '🚩صددت {c}/{t} هجمة في مصيدة التسلل!{p}\nالتصنيف: {r}  SCORE {s} ({nav})\nتسلل {h}، أفضل سلسلة {m}\n#مصيدة_التسلل #كرة_القدم #ClaudeCode #techgym',
   'card.head': 'مصيدة التسلل ({nav})',
   'card.goals': '{c}/{t} صد',
   'card.rank': 'التصنيف: {r}',

@@ -123,7 +123,7 @@
   'share.copied': '已複製！貼到社群網站吧',
   'share.copyFail': '無法複製，請使用 X 或 LINE 按鈕',
   'share.perfect': '【完美！】',
-  'share.text': '🚩我在越位陷阱擋下了 {c}/{t} 次進攻！{p}\n稱號：{r}  SCORE {s}（{nav}）\n越位 {h} 次、最多連續 {m} 次\n#越位陷阱 #足球 #ClaudeCode',
+  'share.text': '🚩我在越位陷阱擋下了 {c}/{t} 次進攻！{p}\n稱號：{r}  SCORE {s}（{nav}）\n越位 {h} 次、最多連續 {m} 次\n#越位陷阱 #足球 #ClaudeCode #techgym',
   'card.head': '越位陷阱（{nav}）',
   'card.goals': '{c}/{t} 次成功',
   'card.rank': '稱號：{r}',

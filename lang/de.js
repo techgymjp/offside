@@ -123,7 +123,7 @@
   'share.copied': 'Kopiert! Füge es in deinem Social-Media-Post ein',
   'share.copyFail': 'Kopieren fehlgeschlagen. Nutze bitte den X- oder LINE-Knopf',
   'share.perfect': ' PERFEKT!',
-  'share.text': '🚩Ich habe in Abseitsfalle {c}/{t} Angriffe abgewehrt!{p}\nRang: {r}  SCORE {s} ({nav})\n{h}× Abseits, beste Serie {m}\n#Abseitsfalle #Fußball #ClaudeCode',
+  'share.text': '🚩Ich habe in Abseitsfalle {c}/{t} Angriffe abgewehrt!{p}\nRang: {r}  SCORE {s} ({nav})\n{h}× Abseits, beste Serie {m}\n#Abseitsfalle #Fußball #ClaudeCode #techgym',
   'card.head': 'ABSEITSFALLE ({nav})',
   'card.goals': '{c}/{t} verteidigt',
   'card.rank': 'Rang: {r}',

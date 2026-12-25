@@ -123,7 +123,7 @@
   'share.copied': 'Kopyalandı! Sosyal medyana yapıştır',
   'share.copyFail': 'Kopyalanamadı. Lütfen X veya LINE düğmesini kullan',
   'share.perfect': ' KUSURSUZ!',
-  'share.text': '🚩Ofsayt Tuzağı\'nda {c}/{t} atağı durdurdum!{p}\nRütbe: {r}  SCORE {s} ({nav})\n{h} ofsayt, en iyi seri {m}\n#OfsaytTuzağı #Futbol #ClaudeCode',
+  'share.text': '🚩Ofsayt Tuzağı\'nda {c}/{t} atağı durdurdum!{p}\nRütbe: {r}  SCORE {s} ({nav})\n{h} ofsayt, en iyi seri {m}\n#OfsaytTuzağı #Futbol #ClaudeCode #techgym',
   'card.head': 'OFSAYT TUZAĞI ({nav})',
   'card.goals': '{c}/{t} başarı',
   'card.rank': 'Rütbe: {r}',

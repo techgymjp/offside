@@ -8,6 +8,8 @@
 画面は **テレビ中継のようにメインスタンドの上から守備ラインを横から見る3D視点**(右が守るゴール)。ナイター照明のスタジアム・選手・ボタン・花火・歓声などの質感は
 techgymjp/corner-kick(コーナーキック)と同じ作りです。
 
+Web 版: https://techgymjp.github.io/offside/ (GitHub Pages。`.github/workflows/pages.yml` で公開)
+
 `index.html` をブラウザで開くだけで遊べます(ビルド不要)。3D描画に同梱の three.js(`vendor/three.min.js`, MIT License)を使っています。
 GitHub Pages などの静的ホスティングにそのまま置けます。
 
@@ -89,7 +91,7 @@ GK が手で投げたボールの判定位置(2025/26 の改正)・罰則(間接
 - ナビを使わずに守ると、そのプレーの得点が 1.5 倍(そのプレーの途中で一度でもナビを ON にすると付かない)
 - 連続成功でボーナス、3 連続ごとに花火を追加
 - ベスト記録はブラウザに保存されます。結果画面から X・LINE・コピー・成績画像つきでシェアできます。
-  シェア文には紹介記事 https://techgym.jp/column/claude-code-game-offside/ が入ります
+  シェア文には Web 版の URL https://techgymjp.github.io/offside/ とハッシュタグ #techgym が入ります
 
 ## 音と演出
 
@@ -192,4 +194,4 @@ Mac での作業手順(ビルド・App Store Connect へのアップロード・
 - Each game picks 10 plays at random from 13 situations, with new player positions every time. They cover the key conditions of Law 11: the moment of the pass, long balls, level = onside, the keeper counting as an opponent, passive offside, own half, behind the ball, no offside from throw-ins, goal kicks and corners (free kicks and keeper's throws do count), and a defender off the pitch counting as on the goal line. Each result comes with a short explanation.
 - Also available as an Android app on Google Play (https://play.google.com/store/apps/details?id=jp.techgym.offside; linked from the "📱 Android app" button on the web version's title screen) and as an iOS app (Capacitor). See `docs/IOS_BUILD.md` for the iOS build steps.
 - Available in 15 languages (Japanese, English, Spanish, Brazilian Portuguese, German, French, Italian, Korean, Traditional Chinese, Indonesian, Russian, Vietnamese, Turkish, Thai, Arabic). The language follows the device (English otherwise), can be switched with the 🌐 picker on the title screen, or set with `?lang=xx` in the URL. Arabic is shown right-to-left. Strings live in `lang/<code>.js`; run `node scripts/check-i18n.js` to check that every language has the same keys and placeholders.
-- Open `index.html` in a browser to play.
+- Play it online at https://techgymjp.github.io/offside/ (GitHub Pages), or open `index.html` in a browser. Shared results link to the web version and include #techgym.

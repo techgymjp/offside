@@ -123,7 +123,7 @@
   'share.copied': 'Copied! Paste it into your social media',
   'share.copyFail': 'Could not copy. Please use the X or LINE button',
   'share.perfect': ' PERFECT!',
-  'share.text': '🚩I stopped {c}/{t} attacks in Offside Trap!{p}\nRank: {r}  SCORE {s} ({nav})\n{h} offsides, best streak {m}\n#OffsideTrap #Football #ClaudeCode',
+  'share.text': '🚩I stopped {c}/{t} attacks in Offside Trap!{p}\nRank: {r}  SCORE {s} ({nav})\n{h} offsides, best streak {m}\n#OffsideTrap #Football #ClaudeCode #techgym',
   'card.head': 'OFFSIDE TRAP ({nav})',
   'card.goals': '{c}/{t} stops',
   'card.rank': 'Rank: {r}',

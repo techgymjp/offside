@@ -123,7 +123,7 @@
   'share.copied': 'Tersalin! Tempel di media sosialmu',
   'share.copyFail': 'Gagal menyalin. Pakai tombol X atau LINE',
   'share.perfect': ' SEMPURNA!',
-  'share.text': '🚩Aku menahan {c}/{t} serangan di Offside Trap!{p}\nGelar: {r}  SCORE {s} ({nav})\n{h} offside, beruntun terbaik {m}\n#OffsideTrap #SepakBola #ClaudeCode',
+  'share.text': '🚩Aku menahan {c}/{t} serangan di Offside Trap!{p}\nGelar: {r}  SCORE {s} ({nav})\n{h} offside, beruntun terbaik {m}\n#OffsideTrap #SepakBola #ClaudeCode #techgym',
   'card.head': 'OFFSIDE TRAP ({nav})',
   'card.goals': '{c}/{t} ditahan',
   'card.rank': 'Gelar: {r}',

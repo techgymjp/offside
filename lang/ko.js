@@ -123,7 +123,7 @@
   'share.copied': '복사했어요! SNS에 붙여넣으세요',
   'share.copyFail': '복사하지 못했습니다. X 또는 LINE 버튼을 이용하세요',
   'share.perfect': ' 퍼펙트!',
-  'share.text': '🚩오프사이드 트랩에서 {c}/{t}번 공격을 막았다!{p}\n칭호: {r}  SCORE {s} ({nav})\n오프사이드 {h}회, 최다 {m}연속\n#오프사이드트랩 #축구 #ClaudeCode',
+  'share.text': '🚩오프사이드 트랩에서 {c}/{t}번 공격을 막았다!{p}\n칭호: {r}  SCORE {s} ({nav})\n오프사이드 {h}회, 최다 {m}연속\n#오프사이드트랩 #축구 #ClaudeCode #techgym',
   'card.head': '오프사이드 트랩 ({nav})',
   'card.goals': '{c}/{t} 수비 성공',
   'card.rank': '칭호: {r}',

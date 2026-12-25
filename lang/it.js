@@ -123,7 +123,7 @@
   'share.copied': 'Copiato! Incollalo sui tuoi social',
   'share.copyFail': 'Impossibile copiare. Usa il pulsante X o LINE',
   'share.perfect': ' PERFETTO!',
-  'share.text': '🚩Ho fermato {c}/{t} attacchi in Trappola del fuorigioco!{p}\nGrado: {r}  SCORE {s} ({nav})\n{h} fuorigioco, serie migliore {m}\n#TrappolaDelFuorigioco #Calcio #ClaudeCode',
+  'share.text': '🚩Ho fermato {c}/{t} attacchi in Trappola del fuorigioco!{p}\nGrado: {r}  SCORE {s} ({nav})\n{h} fuorigioco, serie migliore {m}\n#TrappolaDelFuorigioco #Calcio #ClaudeCode #techgym',
   'card.head': 'TRAPPOLA DEL FUORIGIOCO ({nav})',
   'card.goals': '{c}/{t} difese',
   'card.rank': 'Grado: {r}',

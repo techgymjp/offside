@@ -123,7 +123,7 @@
   'share.copied': 'Đã sao chép! Dán lên mạng xã hội nhé',
   'share.copyFail': 'Không sao chép được. Hãy dùng nút X hoặc LINE',
   'share.perfect': ' HOÀN HẢO!',
-  'share.text': '🚩Mình đã chặn {c}/{t} đợt tấn công trong Bẫy việt vị!{p}\nDanh hiệu: {r}  SCORE {s} ({nav})\n{h} lần việt vị, chuỗi tốt nhất {m}\n#BẫyViệtVị #BóngĐá #ClaudeCode',
+  'share.text': '🚩Mình đã chặn {c}/{t} đợt tấn công trong Bẫy việt vị!{p}\nDanh hiệu: {r}  SCORE {s} ({nav})\n{h} lần việt vị, chuỗi tốt nhất {m}\n#BẫyViệtVị #BóngĐá #ClaudeCode #techgym',
   'card.head': 'BẪY VIỆT VỊ ({nav})',
   'card.goals': 'Chặn {c}/{t}',
   'card.rank': 'Danh hiệu: {r}',
