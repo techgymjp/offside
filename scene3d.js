@@ -168,7 +168,7 @@ window.Scene3D = (() => {
         const u = j / fn.steps;
         const [d, hgt] = fn.at(u);
         pos.push(p.x + p.nx * d, hgt, -(p.y + p.ny * d));
-        uv.push(p.s / uvScale, u * (fn.v || 1));
+        uv.push((fn.flipU ? -p.s : p.s) / uvScale, u * (fn.v || 1));
       }
       if (i) {
         for (let j = 0; j < fn.steps; j++) {
@@ -258,7 +258,8 @@ window.Scene3D = (() => {
   function buildStadium() {
     // 広告看板(ピッチの周り)
     const boards = roundRect(HX + 6, GL + 6, 3);
-    strip(boards, { steps: 1, at: (u) => [0, u * 0.9] }, 16, new THREE.MeshBasicMaterial({ map: boardTexture(), side: THREE.DoubleSide }));
+    // 輪は反時計回りなので、そのままだとピッチ側から見て字が左右逆になる。u を逆向きにする
+    strip(boards, { steps: 1, flipU: true, at: (u) => [0, u * 0.9] }, 16, new THREE.MeshBasicMaterial({ map: boardTexture(), side: THREE.DoubleSide }));
 
     // 観客席(すり鉢状)
     const ring = roundRect(HX + 10, GL + 10, 12);
