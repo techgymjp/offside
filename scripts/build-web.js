@@ -13,6 +13,8 @@ for (const item of [
   const src = path.join(root, item);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(out, item), { recursive: true });
 }
+// X などでシェアしたときのカード画像(Web 版だけ。index.html の og:image)
+if (process.env.APP_BUILD !== '1') fs.copyFileSync(path.join(root, 'ogp.jpg'), path.join(out, 'ogp.jpg'));
 // ブラウザ版だけの部分(Google Play へのリンクなど)を取り除く。
 // アプリに「ほかのストアへのリンク」や「アプリでだけ隠すコード」が入っていると、
 // iOS の審査で「審査中に隠した機能」(Guideline 5.6)と見られることがあるため。

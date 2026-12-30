@@ -12,6 +12,7 @@ on:
       - '*.css'
       - 'lang/**'
       - 'manifest.json'
+      - 'ogp.jpg'
       - 'vendor/**'
       - 'assets/**'
       - 'scripts/build-web.js'
